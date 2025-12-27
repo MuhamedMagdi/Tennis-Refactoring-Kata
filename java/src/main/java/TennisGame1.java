@@ -7,6 +7,8 @@ public class TennisGame1 implements TennisGame {
     public static final String ADVANTAGE_PLAYER_2 = "Advantage player2";
     public static final String WIN_FOR_PLAYER_1 = "Win for player1";
     public static final String WIN_FOR_PLAYER_2 = "Win for player2";
+    public static final List<String> SCORE_LIST = Arrays.asList("Love", "Fifteen", "Thirty", "Forty");
+    public static final String DEUCE = "Deuce";
     public static final String ALL = "All";
 
     private int m_score1 = 0;
@@ -80,10 +82,10 @@ public class TennisGame1 implements TennisGame {
 
     private String processEqualScores() {
         return switch (m_score1) {
-            case 0 -> String.format("Love-%s", ALL);
-            case 1 -> String.format("Fifteen-%s", ALL);
-            case 2 -> String.format("Thirty-%s", ALL);
-            default -> "Deuce";
+            case 0 -> String.format("%s-%s", SCORE_LIST.get(0), ALL);
+            case 1 -> String.format("%s-%s", SCORE_LIST.get(1), ALL);
+            case 2 -> String.format("%s-%s", SCORE_LIST.get(2), ALL);
+            default -> DEUCE;
         };
     }
 }
