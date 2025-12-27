@@ -61,7 +61,7 @@ public class TennisGame1 implements TennisGame {
     private String formatRegularScore(Player firstPlayer, Player secondPlayer) {
         String firstPlayerScoreLabel = SCORE_LABEL.get(firstPlayer.getScore());
         String secondPlayerScoreLabel = SCORE_LABEL.get(secondPlayer.getScore());
-        return firstPlayerScoreLabel + "-" + secondPlayerScoreLabel;
+        return String.format("%s-%s", firstPlayerScoreLabel, secondPlayerScoreLabel);
     }
 
     private boolean isOnePlayerInAdvantage(Player firstPlayer, Player secondPlayer) {
