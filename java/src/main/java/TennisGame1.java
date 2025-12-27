@@ -79,23 +79,11 @@ public class TennisGame1 implements TennisGame {
     }
 
     private String processEqualScores() {
-        String score;
-        switch (m_score1)
-        {
-            case 0:
-                    score = String.format("Love-%s", ALL);
-                break;
-            case 1:
-                    score = String.format("Fifteen-%s", ALL);
-                break;
-            case 2:
-                    score = String.format("Thirty-%s", ALL);
-                break;
-            default:
-                    score = "Deuce";
-                break;
-            
-        }
-        return score;
+        return switch (m_score1) {
+            case 0 -> String.format("Love-%s", ALL);
+            case 1 -> String.format("Fifteen-%s", ALL);
+            case 2 -> String.format("Thirty-%s", ALL);
+            default -> "Deuce";
+        };
     }
 }
