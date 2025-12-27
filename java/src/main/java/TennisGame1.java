@@ -17,8 +17,10 @@ public class TennisGame1 implements TennisGame {
         if (firstPlayer.hasName(playerName)) {
             firstPlayer.wonPoint();
         }
-        else {
+        else if (secondPlayer.hasName(playerName)) {
             secondPlayer.wonPoint();
+        } else {
+            throw new IllegalArgumentException("Invalid player name.");
         }
     }
 
