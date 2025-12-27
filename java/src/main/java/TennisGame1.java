@@ -36,7 +36,7 @@ public class TennisGame1 implements TennisGame {
     }
 
     public String getScore() {
-        if (isEqualScore(firstPlayer.getScore(), secondPlayer.getScore()))
+        if (firstPlayer.hasSameScoreAs(secondPlayer))
         {
             return processEqualScores(firstPlayer.getScore());
         }
@@ -49,10 +49,6 @@ public class TennisGame1 implements TennisGame {
 
     private boolean isGamePoint(Integer firstScore, Integer secondScore) {
         return firstScore >= 4 || secondScore >= 4;
-    }
-
-    private boolean isEqualScore(Integer firstScore, Integer secondScore) {
-        return firstScore.equals(secondScore);
     }
 
     private String processGameScore(Integer firstScore, Integer secondScore) {
@@ -99,6 +95,10 @@ public class TennisGame1 implements TennisGame {
 
         public void wonPoint() {
             this.score += 1;
+        }
+
+        public Boolean hasSameScoreAs(Player otherPlayer) {
+            return this.score.equals(otherPlayer.getScore());
         }
     }
 }
