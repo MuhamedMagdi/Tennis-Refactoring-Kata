@@ -42,7 +42,7 @@ public class TennisGame1 implements TennisGame {
         }
         if (isPlayerInAdvantage(firstPlayer, secondPlayer))
         {
-            return processScoreAdvantage(firstPlayer.getScore(), secondPlayer.getScore());
+            return processScoreAdvantage(firstPlayer, secondPlayer);
         }
         return processGameScore(firstPlayer.getScore(), secondPlayer.getScore());
     }
@@ -57,16 +57,16 @@ public class TennisGame1 implements TennisGame {
         return firstPlayerScore + "-" + secondPlayerScore;
     }
 
-    private String processScoreAdvantage(Integer firstScore, Integer secondScore) {
-        if(firstScore > secondScore) {
-            return processPlayerAdvantage(firstScore, secondScore, firstPlayerName);
+    private String processScoreAdvantage(Player firstPlayer, Player secondPlayer) {
+        if(firstPlayer.hasAdvantageOver(secondPlayer)) {
+            return processPlayerAdvantage(firstPlayer, secondPlayer);
         }
-        return processPlayerAdvantage(secondScore, firstScore, secondPlayerName);
+        return processPlayerAdvantage(secondPlayer, firstPlayer);
     }
 
-    private String processPlayerAdvantage(Integer playerScore, Integer otherPlayerScore, String playerName) {
-        if (playerScore - otherPlayerScore == 1) return String.format("%s %s", ADVANTAGE, playerName);
-        return String.format("%s %s", WIN_FOR, playerName);
+    private String processPlayerAdvantage(Player player, Player otherPlayer) {
+        if (player.getScore() - otherPlayer.getScore() == 1) return String.format("%s %s", ADVANTAGE, player.getName());
+        return String.format("%s %s", WIN_FOR, player.getName());
     }
 
     private String processEqualScores(Integer score) {
