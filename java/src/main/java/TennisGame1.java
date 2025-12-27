@@ -34,14 +34,14 @@ public class TennisGame1 implements TennisGame {
         {
             return processEqualScores(m_score1);
         }
-        if (isGamePoing(m_score1, m_score2))
+        if (isGamePoint(m_score1, m_score2))
         {
             return processScoreAdvantage();
         }
         return processGameScore(score);
     }
 
-    private boolean isGamePoing(Integer firstScore, Integer secondScore) {
+    private boolean isGamePoint(Integer firstScore, Integer secondScore) {
         return firstScore >= 4 || secondScore >= 4;
     }
 
