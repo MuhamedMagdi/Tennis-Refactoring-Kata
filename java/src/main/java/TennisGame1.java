@@ -7,8 +7,6 @@ public class TennisGame1 implements TennisGame {
     public static final String ADVANTAGE= "Advantage";
     public static final String WIN_FOR = "Win for";
     public static final List<String> SCORE_LIST = Arrays.asList("Love", "Fifteen", "Thirty", "Forty");
-    public static final String DEUCE = "Deuce";
-    public static final String ALL = "All";
 
     private final Player firstPlayer;
     private final Player secondPlayer;
@@ -63,8 +61,8 @@ public class TennisGame1 implements TennisGame {
 
     private String processEqualScores(Integer score) {
         return switch (score) {
-            case 0, 1, 2 -> String.format("%s-%s", SCORE_LIST.get(score), ALL);
-            default -> DEUCE;
+            case 0, 1, 2 -> String.format("%s-All", SCORE_LIST.get(score));
+            default -> "Deuce";
         };
     }
 
