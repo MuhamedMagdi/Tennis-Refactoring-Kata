@@ -10,8 +10,6 @@ public class TennisGame1 implements TennisGame {
     public static final String DEUCE = "Deuce";
     public static final String ALL = "All";
 
-    private int m_score1 = 0;
-    private int m_score2 = 0;
     private final Player firstPlayer;
     private final Player secondPlayer;
 
@@ -22,11 +20,9 @@ public class TennisGame1 implements TennisGame {
 
     public void wonPoint(String playerName) {
         if (Objects.equals(playerName, firstPlayer.getName())) {
-            m_score1 += 1;
             firstPlayer.wonPoint();
         }
         else {
-            m_score2 += 1;
             secondPlayer.wonPoint();
         }
     }
