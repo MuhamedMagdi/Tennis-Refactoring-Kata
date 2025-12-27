@@ -1,3 +1,5 @@
+import java.util.Arrays;
+import java.util.List;
 
 public class TennisGame1 implements TennisGame {
 
@@ -5,6 +7,8 @@ public class TennisGame1 implements TennisGame {
     public static final String ADVANTAGE_PLAYER_2 = "Advantage player2";
     public static final String WIN_FOR_PLAYER_1 = "Win for player1";
     public static final String WIN_FOR_PLAYER_2 = "Win for player2";
+    public static final String ALL = "All";
+
     private int m_score1 = 0;
     private int m_score2 = 0;
     private String player1Name;
@@ -79,13 +83,13 @@ public class TennisGame1 implements TennisGame {
         switch (m_score1)
         {
             case 0:
-                    score = "Love-All";
+                    score = String.format("Love-%s", ALL);
                 break;
             case 1:
-                    score = "Fifteen-All";
+                    score = String.format("Fifteen-%s", ALL);
                 break;
             case 2:
-                    score = "Thirty-All";
+                    score = String.format("Thirty-%s", ALL);
                 break;
             default:
                     score = "Deuce";
