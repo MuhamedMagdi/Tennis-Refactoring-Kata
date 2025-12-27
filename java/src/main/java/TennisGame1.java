@@ -30,7 +30,7 @@ public class TennisGame1 implements TennisGame {
 
     public String getScore() {
         String score = "";
-        if (m_score1==m_score2)
+        if (isEqualScore())
         {
             score = processEqualScores();
         }
@@ -43,6 +43,10 @@ public class TennisGame1 implements TennisGame {
             score = processGameScore(score);
         }
         return score;
+    }
+
+    private boolean isEqualScore() {
+        return m_score1 == m_score2;
     }
 
     private String processGameScore(String score) {
