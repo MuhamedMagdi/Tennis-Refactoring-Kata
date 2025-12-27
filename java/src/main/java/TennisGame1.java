@@ -25,10 +25,14 @@ public class TennisGame1 implements TennisGame {
     }
 
     public void wonPoint(String playerName) {
-        if (Objects.equals(playerName, firstPlayerName))
+        if (Objects.equals(playerName, firstPlayerName)) {
             m_score1 += 1;
-        else
+            firstPlayer.wonPoint();
+        }
+        else {
             m_score2 += 1;
+            secondPlayer.wonPoint();
+        }
     }
 
     public String getScore() {
