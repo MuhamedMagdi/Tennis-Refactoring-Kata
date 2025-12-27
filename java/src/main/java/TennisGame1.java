@@ -33,14 +33,11 @@ public class TennisGame1 implements TennisGame {
         return formatRegularScore(firstPlayer, secondPlayer);
     }
 
-    private boolean isOnePlayerInAdvantage(Player firstPlayer, Player secondPlayer) {
-        return firstPlayer.hasAdvantageOver(secondPlayer) || secondPlayer.hasAdvantageOver(firstPlayer);
-    }
-
-    private String formatRegularScore(Player firstPlayer, Player secondPlayer) {
-        String firstPlayerScore = SCORE_LIST.get(firstPlayer.getScore());
-        String secondPlayerScore = SCORE_LIST.get(secondPlayer.getScore());
-        return firstPlayerScore + "-" + secondPlayerScore;
+    private String formatTiedScore(Integer score) {
+        return switch (score) {
+            case 0, 1, 2 -> String.format("%s-All", SCORE_LIST.get(score));
+            default -> "Deuce";
+        };
     }
 
     private String formatAdvantageScore(Player firstPlayer, Player secondPlayer) {
@@ -57,11 +54,14 @@ public class TennisGame1 implements TennisGame {
         return String.format("Advantage %s", player.getName());
     }
 
-    private String formatTiedScore(Integer score) {
-        return switch (score) {
-            case 0, 1, 2 -> String.format("%s-All", SCORE_LIST.get(score));
-            default -> "Deuce";
-        };
+    private String formatRegularScore(Player firstPlayer, Player secondPlayer) {
+        String firstPlayerScore = SCORE_LIST.get(firstPlayer.getScore());
+        String secondPlayerScore = SCORE_LIST.get(secondPlayer.getScore());
+        return firstPlayerScore + "-" + secondPlayerScore;
+    }
+
+    private boolean isOnePlayerInAdvantage(Player firstPlayer, Player secondPlayer) {
+        return firstPlayer.hasAdvantageOver(secondPlayer) || secondPlayer.hasAdvantageOver(firstPlayer);
     }
 
     private static class Player {
