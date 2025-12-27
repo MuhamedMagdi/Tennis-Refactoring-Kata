@@ -3,10 +3,8 @@ import java.util.List;
 
 public class TennisGame1 implements TennisGame {
 
-    public static final String ADVANTAGE_PLAYER_1 = "Advantage player1";
-    public static final String ADVANTAGE_PLAYER_2 = "Advantage player2";
-    public static final String WIN_FOR_PLAYER_1 = "Win for player1";
-    public static final String WIN_FOR_PLAYER_2 = "Win for player2";
+    public static final String ADVANTAGE= "Advantage";
+    public static final String WIN_FOR = "Win for";
     public static final List<String> SCORE_LIST = Arrays.asList("Love", "Fifteen", "Thirty", "Forty");
     public static final String DEUCE = "Deuce";
     public static final String ALL = "All";
@@ -82,14 +80,14 @@ public class TennisGame1 implements TennisGame {
     }
 
     private String processPlayerTwoAdvantage(Integer firstScore, Integer secondScore) {
-        if (secondScore - firstScore == 1) return ADVANTAGE_PLAYER_2;
-        return WIN_FOR_PLAYER_2;
+        if (secondScore - firstScore == 1) return String.format("%s %s", ADVANTAGE, secondPlayerName);
+        return String.format("%s %s", WIN_FOR, secondPlayerName);
 
     }
 
     private String processPlayerOneAdvantage(Integer firstScore, Integer secondScore) {
-        if (firstScore - secondScore == 1) return ADVANTAGE_PLAYER_1;
-        return WIN_FOR_PLAYER_1;
+        if (firstScore - secondScore == 1) return String.format("%s %s", ADVANTAGE, firstPlayerName);
+        return String.format("%s %s", WIN_FOR, firstPlayerName);
     }
 
     private String processEqualScores(Integer score) {
