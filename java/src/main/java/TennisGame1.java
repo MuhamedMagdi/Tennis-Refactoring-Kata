@@ -14,10 +14,14 @@ public class TennisGame1 implements TennisGame {
     private int m_score2 = 0;
     private String firstPlayerName;
     private String secondPlayerName;
+    private final Player firstPlayer;
+    private final Player secondPlayer;
 
     public TennisGame1(String firstPlayerName, String secondPlayerName) {
         this.firstPlayerName = firstPlayerName;
         this.secondPlayerName = secondPlayerName;
+        this.firstPlayer = new Player(firstPlayerName);
+        this.secondPlayer = new Player(secondPlayerName);
     }
 
     public void wonPoint(String playerName) {
