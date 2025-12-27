@@ -3,9 +3,6 @@ import java.util.List;
 import java.util.Objects;
 
 public class TennisGame1 implements TennisGame {
-
-    public static final String ADVANTAGE= "Advantage";
-    public static final String WIN_FOR = "Win for";
     public static final List<String> SCORE_LIST = Arrays.asList("Love", "Fifteen", "Thirty", "Forty");
 
     private final Player firstPlayer;
@@ -54,9 +51,9 @@ public class TennisGame1 implements TennisGame {
 
     private String processPlayerAdvantage(Player player, Player otherPlayer) {
         if (player.hasWinOver(otherPlayer)) {
-            return String.format("%s %s", WIN_FOR, player.getName());
+            return String.format("Win for %s", player.getName());
         }
-        return String.format("%s %s", ADVANTAGE, player.getName());
+        return String.format("Advantage %s", player.getName());
     }
 
     private String processEqualScores(Integer score) {
