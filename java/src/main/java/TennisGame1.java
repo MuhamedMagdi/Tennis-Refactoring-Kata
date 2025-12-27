@@ -36,7 +36,7 @@ public class TennisGame1 implements TennisGame {
         {
             return processScoreAdvantage(m_score1, m_score2);
         }
-        return processGameScore();
+        return processGameScore(m_score1, m_score2);
     }
 
     private boolean isGamePoint(Integer firstScore, Integer secondScore) {
@@ -47,9 +47,9 @@ public class TennisGame1 implements TennisGame {
         return firstScore.equals(secondScore);
     }
 
-    private String processGameScore() {
-        String firstPlayerScore = SCORE_LIST.get(m_score1);
-        String secondPlayerScore = SCORE_LIST.get(m_score2);
+    private String processGameScore(Integer firstScore, Integer secondScore) {
+        String firstPlayerScore = SCORE_LIST.get(firstScore);
+        String secondPlayerScore = SCORE_LIST.get(secondScore);
         return firstPlayerScore + "-" + secondPlayerScore;
     }
 
