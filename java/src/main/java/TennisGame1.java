@@ -65,8 +65,8 @@ public class TennisGame1 implements TennisGame {
     }
 
     private String processPlayerAdvantage(Player player, Player otherPlayer) {
-        if (player.getScore() - otherPlayer.getScore() == 1) return String.format("%s %s", ADVANTAGE, player.getName());
-        return String.format("%s %s", WIN_FOR, player.getName());
+        if (player.hasWinOver(otherPlayer)) return String.format("%s %s", WIN_FOR, player.getName());
+        return String.format("%s %s", ADVANTAGE, player.getName());
     }
 
     private String processEqualScores(Integer score) {
@@ -103,6 +103,10 @@ public class TennisGame1 implements TennisGame {
 
         public boolean hasAdvantageOver(Player otherPlayer) {
             return this.score >= 4 && (this.score - otherPlayer.getScore()) >= 1;
+        }
+
+        public boolean hasWinOver(Player otherPlayer) {
+            return this.score >= 4 && (this.score - otherPlayer.getScore()) >= 2;
         }
     }
 }
