@@ -1,6 +1,7 @@
 
 public class TennisGame1 implements TennisGame {
-    
+
+    public static final String ADVANTAGE_PLAYER_1 = "Advantage player1";
     private int m_score1 = 0;
     private int m_score2 = 0;
     private String player1Name;
@@ -63,7 +64,7 @@ public class TennisGame1 implements TennisGame {
     private String processScoreAdvantage() {
         String score;
         int minusResult = m_score1-m_score2;
-        if (minusResult==1) score ="Advantage player1";
+        if (minusResult==1) score = ADVANTAGE_PLAYER_1;
         else if (minusResult ==-1) score ="Advantage player2";
         else if (minusResult>=2) score = "Win for player1";
         else score ="Win for player2";
