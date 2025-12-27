@@ -32,17 +32,13 @@ public class TennisGame1 implements TennisGame {
         String score = "";
         if (isEqualScore(m_score1, m_score2))
         {
-            score = processEqualScores(m_score1);
+            return processEqualScores(m_score1);
         }
-        else if (m_score1>=4 || m_score2>=4)
+        if (m_score1>=4 || m_score2>=4)
         {
-            score = processScoreAdvantage();
+            return processScoreAdvantage();
         }
-        else
-        {
-            score = processGameScore(score);
-        }
-        return score;
+        return processGameScore(score);
     }
 
     private boolean isEqualScore(Integer firstScore, Integer secondScore) {
