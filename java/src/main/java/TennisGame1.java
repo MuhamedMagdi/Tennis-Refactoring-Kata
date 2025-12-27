@@ -40,14 +40,14 @@ public class TennisGame1 implements TennisGame {
         {
             return processEqualScores(firstPlayer.getScore());
         }
-        if (isGamePoint(firstPlayer, secondPlayer))
+        if (isPlayerInAdvantage(firstPlayer, secondPlayer))
         {
             return processScoreAdvantage(firstPlayer.getScore(), secondPlayer.getScore());
         }
         return processGameScore(firstPlayer.getScore(), secondPlayer.getScore());
     }
 
-    private boolean isGamePoint(Player firstPlayer, Player secondPlayer) {
+    private boolean isPlayerInAdvantage(Player firstPlayer, Player secondPlayer) {
         return firstPlayer.hasAdvantageOver(secondPlayer) || secondPlayer.hasAdvantageOver(firstPlayer);
     }
 
