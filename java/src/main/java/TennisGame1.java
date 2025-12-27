@@ -36,15 +36,15 @@ public class TennisGame1 implements TennisGame {
     }
 
     public String getScore() {
-        if (isEqualScore(m_score1, m_score2))
+        if (isEqualScore(firstPlayer.getScore(), secondPlayer.getScore()))
         {
-            return processEqualScores(m_score1);
+            return processEqualScores(firstPlayer.getScore());
         }
-        if (isGamePoint(m_score1, m_score2))
+        if (isGamePoint(firstPlayer.getScore(), secondPlayer.getScore()))
         {
-            return processScoreAdvantage(m_score1, m_score2);
+            return processScoreAdvantage(firstPlayer.getScore(), secondPlayer.getScore());
         }
-        return processGameScore(m_score1, m_score2);
+        return processGameScore(firstPlayer.getScore(), secondPlayer.getScore());
     }
 
     private boolean isGamePoint(Integer firstScore, Integer secondScore) {
