@@ -1,6 +1,5 @@
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 
 public class TennisGame1 implements TennisGame {
     public static final List<String> SCORE_LIST = Arrays.asList("Love", "Fifteen", "Thirty", "Forty");
@@ -28,13 +27,13 @@ public class TennisGame1 implements TennisGame {
         if (firstPlayer.hasSameScoreAs(secondPlayer)) {
             return processEqualScores(firstPlayer.getScore());
         }
-        if (isPlayerInAdvantage(firstPlayer, secondPlayer)) {
+        if (isOnePlayerInAdvantage(firstPlayer, secondPlayer)) {
             return processScoreAdvantage(firstPlayer, secondPlayer);
         }
         return processGameScore(firstPlayer, secondPlayer);
     }
 
-    private boolean isPlayerInAdvantage(Player firstPlayer, Player secondPlayer) {
+    private boolean isOnePlayerInAdvantage(Player firstPlayer, Player secondPlayer) {
         return firstPlayer.hasAdvantageOver(secondPlayer) || secondPlayer.hasAdvantageOver(firstPlayer);
     }
 
