@@ -36,7 +36,7 @@ public class TennisGame1 implements TennisGame {
         }
         if (isGamePoint(m_score1, m_score2))
         {
-            return processScoreAdvantage();
+            return processScoreAdvantage(m_score1, m_score2);
         }
         return processGameScore(score);
     }
@@ -74,7 +74,7 @@ public class TennisGame1 implements TennisGame {
         return score;
     }
 
-    private String processScoreAdvantage() {
+    private String processScoreAdvantage(Integer firstScore, Integer secondScore) {
         String score;
         int minusResult = m_score1-m_score2;
         if (minusResult==1) score = ADVANTAGE_PLAYER_1;
