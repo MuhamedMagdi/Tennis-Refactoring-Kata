@@ -71,4 +71,26 @@ public class TennisGame1 implements TennisGame {
             default -> DEUCE;
         };
     }
+
+    private class Player {
+        private final String name;
+        private Integer score;
+
+        public Player(String name) {
+            this.name = name;
+            this.score = 0;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public Integer getScore() {
+            return score;
+        }
+
+        public void wonPoint() {
+            this.score += 1;
+        }
+    }
 }
