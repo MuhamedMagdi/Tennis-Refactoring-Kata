@@ -75,13 +75,11 @@ public class TennisGame1 implements TennisGame {
     }
 
     private String processScoreAdvantage(Integer firstScore, Integer secondScore) {
-        String score;
         int minusResult = firstScore - secondScore;
-        if (minusResult==1) score = ADVANTAGE_PLAYER_1;
-        else if (minusResult ==-1) score = ADVANTAGE_PLAYER_2;
-        else if (minusResult>=2) score = WIN_FOR_PLAYER_1;
-        else score = WIN_FOR_PLAYER_2;
-        return score;
+        if (minusResult==1) return ADVANTAGE_PLAYER_1;
+        else if (minusResult ==-1) return ADVANTAGE_PLAYER_2;
+        else if (minusResult>=2) return WIN_FOR_PLAYER_1;
+        else return WIN_FOR_PLAYER_2;
     }
 
     private String processEqualScores(Integer score) {
