@@ -68,7 +68,7 @@ public class TennisGame1 implements TennisGame {
         };
     }
 
-    private class Player {
+    private static class Player {
         private final String name;
         private Integer score;
 
