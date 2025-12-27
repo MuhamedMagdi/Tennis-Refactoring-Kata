@@ -28,12 +28,10 @@ public class TennisGame1 implements TennisGame {
     }
 
     public String getScore() {
-        if (firstPlayer.hasSameScoreAs(secondPlayer))
-        {
+        if (firstPlayer.hasSameScoreAs(secondPlayer)) {
             return processEqualScores(firstPlayer.getScore());
         }
-        if (isPlayerInAdvantage(firstPlayer, secondPlayer))
-        {
+        if (isPlayerInAdvantage(firstPlayer, secondPlayer)) {
             return processScoreAdvantage(firstPlayer, secondPlayer);
         }
         return processGameScore(firstPlayer.getScore(), secondPlayer.getScore());
@@ -57,7 +55,9 @@ public class TennisGame1 implements TennisGame {
     }
 
     private String processPlayerAdvantage(Player player, Player otherPlayer) {
-        if (player.hasWinOver(otherPlayer)) return String.format("%s %s", WIN_FOR, player.getName());
+        if (player.hasWinOver(otherPlayer)) {
+            return String.format("%s %s", WIN_FOR, player.getName());
+        }
         return String.format("%s %s", ADVANTAGE, player.getName());
     }
 
