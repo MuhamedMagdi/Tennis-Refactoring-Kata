@@ -34,16 +34,16 @@ public class TennisGame1 implements TennisGame {
         if (isPlayerInAdvantage(firstPlayer, secondPlayer)) {
             return processScoreAdvantage(firstPlayer, secondPlayer);
         }
-        return processGameScore(firstPlayer.getScore(), secondPlayer.getScore());
+        return processGameScore(firstPlayer, secondPlayer);
     }
 
     private boolean isPlayerInAdvantage(Player firstPlayer, Player secondPlayer) {
         return firstPlayer.hasAdvantageOver(secondPlayer) || secondPlayer.hasAdvantageOver(firstPlayer);
     }
 
-    private String processGameScore(Integer firstScore, Integer secondScore) {
-        String firstPlayerScore = SCORE_LIST.get(firstScore);
-        String secondPlayerScore = SCORE_LIST.get(secondScore);
+    private String processGameScore(Player firstPlayer, Player secondPlayer) {
+        String firstPlayerScore = SCORE_LIST.get(firstPlayer.getScore());
+        String secondPlayerScore = SCORE_LIST.get(secondPlayer.getScore());
         return firstPlayerScore + "-" + secondPlayerScore;
     }
 
