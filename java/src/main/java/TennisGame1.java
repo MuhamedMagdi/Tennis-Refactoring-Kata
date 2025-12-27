@@ -82,9 +82,7 @@ public class TennisGame1 implements TennisGame {
 
     private String processEqualScores() {
         return switch (m_score1) {
-            case 0 -> String.format("%s-%s", SCORE_LIST.get(0), ALL);
-            case 1 -> String.format("%s-%s", SCORE_LIST.get(1), ALL);
-            case 2 -> String.format("%s-%s", SCORE_LIST.get(2), ALL);
+            case 0, 1, 2 -> String.format("%s-%s", SCORE_LIST.get(m_score1), ALL);
             default -> DEUCE;
         };
     }
