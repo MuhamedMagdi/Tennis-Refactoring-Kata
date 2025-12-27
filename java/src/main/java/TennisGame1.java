@@ -14,7 +14,7 @@ public class TennisGame1 implements TennisGame {
     }
 
     public void wonPoint(String playerName) {
-        if (Objects.equals(playerName, firstPlayer.getName())) {
+        if (firstPlayer.hasName(playerName)) {
             firstPlayer.wonPoint();
         }
         else {
@@ -94,6 +94,10 @@ public class TennisGame1 implements TennisGame {
 
         public boolean hasWinOver(Player otherPlayer) {
             return this.score >= 4 && (this.score - otherPlayer.getScore()) >= 2;
+        }
+
+        public boolean hasName(String playerName) {
+            return this.name.equals(playerName);
         }
     }
 }
