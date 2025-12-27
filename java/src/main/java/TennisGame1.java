@@ -74,20 +74,14 @@ public class TennisGame1 implements TennisGame {
 
     private String processScoreAdvantage(Integer firstScore, Integer secondScore) {
         if(firstScore > secondScore) {
-            return processPlayerOneAdvantage(firstScore, secondScore);
+            return processPlayerAdvantage(firstScore, secondScore, firstPlayerName);
         }
-        return processPlayerTwoAdvantage(firstScore, secondScore);
+        return processPlayerAdvantage(secondScore, firstScore, secondPlayerName);
     }
 
-    private String processPlayerTwoAdvantage(Integer firstScore, Integer secondScore) {
-        if (secondScore - firstScore == 1) return String.format("%s %s", ADVANTAGE, secondPlayerName);
-        return String.format("%s %s", WIN_FOR, secondPlayerName);
-
-    }
-
-    private String processPlayerOneAdvantage(Integer firstScore, Integer secondScore) {
-        if (firstScore - secondScore == 1) return String.format("%s %s", ADVANTAGE, firstPlayerName);
-        return String.format("%s %s", WIN_FOR, firstPlayerName);
+    private String processPlayerAdvantage(Integer playerScore, Integer otherPlayerScore, String playerName) {
+        if (playerScore - otherPlayerScore == 1) return String.format("%s %s", ADVANTAGE, playerName);
+        return String.format("%s %s", WIN_FOR, playerName);
     }
 
     private String processEqualScores(Integer score) {
