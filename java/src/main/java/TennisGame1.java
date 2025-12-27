@@ -40,15 +40,15 @@ public class TennisGame1 implements TennisGame {
         {
             return processEqualScores(firstPlayer.getScore());
         }
-        if (isGamePoint(firstPlayer.getScore(), secondPlayer.getScore()))
+        if (isGamePoint(firstPlayer, secondPlayer))
         {
             return processScoreAdvantage(firstPlayer.getScore(), secondPlayer.getScore());
         }
         return processGameScore(firstPlayer.getScore(), secondPlayer.getScore());
     }
 
-    private boolean isGamePoint(Integer firstScore, Integer secondScore) {
-        return firstScore >= 4 || secondScore >= 4;
+    private boolean isGamePoint(Player firstPlayer, Player secondPlayer) {
+        return firstPlayer.hasAdvantageOver(secondPlayer) || secondPlayer.hasAdvantageOver(firstPlayer);
     }
 
     private String processGameScore(Integer firstScore, Integer secondScore) {
@@ -99,6 +99,10 @@ public class TennisGame1 implements TennisGame {
 
         public Boolean hasSameScoreAs(Player otherPlayer) {
             return this.score.equals(otherPlayer.getScore());
+        }
+
+        public boolean hasAdvantageOver(Player otherPlayer) {
+            return this.score >= 4 && (this.score - otherPlayer.getScore()) >= 1;
         }
     }
 }
