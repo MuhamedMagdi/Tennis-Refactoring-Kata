@@ -2,7 +2,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class TennisGame1 implements TennisGame {
-    public static final List<String> SCORE_LIST = Arrays.asList("Love", "Fifteen", "Thirty", "Forty");
+    public static final List<String> SCORE_LABEL = Arrays.asList("Love", "Fifteen", "Thirty", "Forty");
 
     private final Player firstPlayer;
     private final Player secondPlayer;
@@ -35,7 +35,7 @@ public class TennisGame1 implements TennisGame {
 
     private String formatTiedScore(Integer score) {
         return switch (score) {
-            case 0, 1, 2 -> String.format("%s-All", SCORE_LIST.get(score));
+            case 0, 1, 2 -> String.format("%s-All", SCORE_LABEL.get(score));
             default -> "Deuce";
         };
     }
@@ -55,9 +55,9 @@ public class TennisGame1 implements TennisGame {
     }
 
     private String formatRegularScore(Player firstPlayer, Player secondPlayer) {
-        String firstPlayerScore = SCORE_LIST.get(firstPlayer.getScore());
-        String secondPlayerScore = SCORE_LIST.get(secondPlayer.getScore());
-        return firstPlayerScore + "-" + secondPlayerScore;
+        String firstPlayerScoreLabel = SCORE_LABEL.get(firstPlayer.getScore());
+        String secondPlayerScoreLabel = SCORE_LABEL.get(secondPlayer.getScore());
+        return firstPlayerScoreLabel + "-" + secondPlayerScoreLabel;
     }
 
     private boolean isOnePlayerInAdvantage(Player firstPlayer, Player secondPlayer) {
