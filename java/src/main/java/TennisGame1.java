@@ -1,5 +1,6 @@
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class TennisGame1 implements TennisGame {
     public static final List<String> SCORE_LABEL = Arrays.asList("Love", "Fifteen", "Thirty", "Forty");
@@ -8,6 +9,9 @@ public class TennisGame1 implements TennisGame {
     private final Player secondPlayer;
 
     public TennisGame1(String firstPlayerName, String secondPlayerName) {
+        if(Objects.equals(firstPlayerName, secondPlayerName)) {
+            throw new IllegalArgumentException("Player names cannot be the same.");
+        }
         this.firstPlayer = new Player(firstPlayerName);
         this.secondPlayer = new Player(secondPlayerName);
     }
