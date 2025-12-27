@@ -25,39 +25,39 @@ public class TennisGame1 implements TennisGame {
 
     public String getScore() {
         if (firstPlayer.hasSameScoreAs(secondPlayer)) {
-            return processEqualScores(firstPlayer.getScore());
+            return formatTiedScore(firstPlayer.getScore());
         }
         if (isOnePlayerInAdvantage(firstPlayer, secondPlayer)) {
-            return processScoreAdvantage(firstPlayer, secondPlayer);
+            return formatAdvantageScore(firstPlayer, secondPlayer);
         }
-        return processGameScore(firstPlayer, secondPlayer);
+        return formatRegularScore(firstPlayer, secondPlayer);
     }
 
     private boolean isOnePlayerInAdvantage(Player firstPlayer, Player secondPlayer) {
         return firstPlayer.hasAdvantageOver(secondPlayer) || secondPlayer.hasAdvantageOver(firstPlayer);
     }
 
-    private String processGameScore(Player firstPlayer, Player secondPlayer) {
+    private String formatRegularScore(Player firstPlayer, Player secondPlayer) {
         String firstPlayerScore = SCORE_LIST.get(firstPlayer.getScore());
         String secondPlayerScore = SCORE_LIST.get(secondPlayer.getScore());
         return firstPlayerScore + "-" + secondPlayerScore;
     }
 
-    private String processScoreAdvantage(Player firstPlayer, Player secondPlayer) {
+    private String formatAdvantageScore(Player firstPlayer, Player secondPlayer) {
         if(firstPlayer.hasAdvantageOver(secondPlayer)) {
-            return processPlayerAdvantage(firstPlayer, secondPlayer);
+            return formatPlayerAdvantage(firstPlayer, secondPlayer);
         }
-        return processPlayerAdvantage(secondPlayer, firstPlayer);
+        return formatPlayerAdvantage(secondPlayer, firstPlayer);
     }
 
-    private String processPlayerAdvantage(Player player, Player otherPlayer) {
+    private String formatPlayerAdvantage(Player player, Player otherPlayer) {
         if (player.hasWinOver(otherPlayer)) {
             return String.format("Win for %s", player.getName());
         }
         return String.format("Advantage %s", player.getName());
     }
 
-    private String processEqualScores(Integer score) {
+    private String formatTiedScore(Integer score) {
         return switch (score) {
             case 0, 1, 2 -> String.format("%s-All", SCORE_LIST.get(score));
             default -> "Deuce";
