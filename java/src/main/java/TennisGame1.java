@@ -4,6 +4,7 @@ public class TennisGame1 implements TennisGame {
     public static final String ADVANTAGE_PLAYER_1 = "Advantage player1";
     public static final String ADVANTAGE_PLAYER_2 = "Advantage player2";
     public static final String WIN_FOR_PLAYER_1 = "Win for player1";
+    public static final String WIN_FOR_PLAYER_2 = "Win for player2";
     private int m_score1 = 0;
     private int m_score2 = 0;
     private String player1Name;
@@ -69,7 +70,7 @@ public class TennisGame1 implements TennisGame {
         if (minusResult==1) score = ADVANTAGE_PLAYER_1;
         else if (minusResult ==-1) score = ADVANTAGE_PLAYER_2;
         else if (minusResult>=2) score = WIN_FOR_PLAYER_1;
-        else score ="Win for player2";
+        else score = WIN_FOR_PLAYER_2;
         return score;
     }
 
