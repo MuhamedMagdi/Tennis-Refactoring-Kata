@@ -93,15 +93,15 @@ public class TennisGame1 implements TennisGame {
             return this.score.equals(otherPlayer.getScore());
         }
 
-        public boolean hasAdvantageOver(Player otherPlayer) {
+        public Boolean hasAdvantageOver(Player otherPlayer) {
             return this.score >= 4 && (this.score - otherPlayer.getScore()) >= 1;
         }
 
-        public boolean hasWinOver(Player otherPlayer) {
+        public Boolean hasWinOver(Player otherPlayer) {
             return this.score >= 4 && (this.score - otherPlayer.getScore()) >= 2;
         }
 
-        public boolean hasName(String playerName) {
+        public Boolean hasName(String playerName) {
             return this.name.equals(playerName);
         }
     }
