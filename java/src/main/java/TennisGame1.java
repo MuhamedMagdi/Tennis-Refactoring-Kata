@@ -32,7 +32,7 @@ public class TennisGame1 implements TennisGame {
         String score = "";
         if (isEqualScore(m_score1, m_score2))
         {
-            score = processEqualScores();
+            score = processEqualScores(m_score1);
         }
         else if (m_score1>=4 || m_score2>=4)
         {
@@ -84,9 +84,9 @@ public class TennisGame1 implements TennisGame {
         return score;
     }
 
-    private String processEqualScores() {
-        return switch (m_score1) {
-            case 0, 1, 2 -> String.format("%s-%s", SCORE_LIST.get(m_score1), ALL);
+    private String processEqualScores(Integer score) {
+        return switch (score) {
+            case 0, 1, 2 -> String.format("%s-%s", SCORE_LIST.get(score), ALL);
             default -> DEUCE;
         };
     }
