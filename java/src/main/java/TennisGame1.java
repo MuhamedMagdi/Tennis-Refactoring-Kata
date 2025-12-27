@@ -50,12 +50,9 @@ public class TennisGame1 implements TennisGame {
 
     private String processGameScore(String score) {
         int tempScore;
-        for (int i = 1; i<3; i++)
-        {
-            if (i==1) tempScore = m_score1;
-            else { score +="-"; tempScore = m_score2;}
-            score += SCORE_LIST.get(tempScore);
-        }
+        String firstPlayerScore = SCORE_LIST.get(m_score1);
+        String secondPlayerScore = SCORE_LIST.get(m_score2);
+        score = firstPlayerScore + "-" + secondPlayerScore;
         return score;
     }
 
